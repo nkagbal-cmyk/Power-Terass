@@ -51,7 +51,7 @@ export function Comparison() {
             <figure className="comparison-figure before">
               <img
                 src="/images/gallery-bulldozer.webp"
-                alt="Terrain au départ, bulldozer en préparation de plateforme"
+                alt="Pelles CAT 336D avec brise-roche dans des blocs de pierre"
                 loading="lazy"
               />
               <figcaption>
@@ -65,7 +65,7 @@ export function Comparison() {
             <figure className="comparison-figure after">
               <img
                 src="/images/gallery-pelle-336d.webp"
-                alt="Pelle CAT 336D chargeant un camion-benne sur un chantier terrassé"
+                alt="Pelles hydrauliques et camion sur un terrassement en zone urbaine"
                 loading="lazy"
               />
               <figcaption>

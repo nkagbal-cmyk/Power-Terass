@@ -67,11 +67,18 @@ const defaultProjects: Project[] = ds('projects').map((row, index) => ({
   year: row.year ?? '',
 }))
 
+const defaultSlides = ds('slides').map((row) => ({
+  image: row.image ?? '',
+  alt: row.alt ?? '',
+  title: row.title ?? '',
+  caption: row.caption ?? '',
+}))
 const defaultGallery = ds('gallery').map((row) => ({
   image: row.image ?? '',
   alt: row.alt ?? '',
   title: row.title ?? '',
   caption: row.caption ?? '',
+  category: row.category ?? '',
   layout: row.layout === 'tall' ? 'tall' : 'wide',
 }))
 const defaultValues = ds('values').map((row) => ({ title: row.title ?? '', text: row.text ?? '' }))
@@ -210,6 +217,22 @@ export function useProjects(): Project[] {
   }, [site])
 }
 
+export function useSlides() {
+  const site = useSite()
+  return useMemo(() => {
+    const rows = sv(site, 'slides')
+    if (!Array.isArray(rows) || rows.length === 0) return defaultSlides
+    return rows
+      .map((row: any) => ({
+        image: row.image ?? '',
+        alt: row.alt ?? '',
+        title: row.title ?? '',
+        caption: row.caption ?? '',
+      }))
+      .filter((row: { image: string }) => row.image !== '')
+  }, [site])
+}
+
 export function useGallery() {
   const site = useSite()
   return useMemo(() => {
@@ -220,6 +243,7 @@ export function useGallery() {
       alt: row.alt ?? '',
       title: row.title ?? '',
       caption: row.caption ?? '',
+      category: row.category ?? '',
       layout: row.layout === 'tall' ? 'tall' : 'wide',
     }))
   }, [site])

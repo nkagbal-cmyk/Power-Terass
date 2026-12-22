@@ -17,11 +17,14 @@ import { AccessCheck } from '../components/AccessCheck'
 import { Comparison } from '../components/Comparison'
 import { Faq } from '../components/Faq'
 import { FormSuivi } from '../components/FormSuivi'
+import { Gallery } from '../components/Gallery'
+import { HeroSlider } from '../components/HeroSlider'
 import { useSectionTitle } from '../components/useSectionTitle'
 import {
   useArray,
   useCompany,
   useFleet,
+  useGallery,
   useProjects,
   useServices,
   useStats,
@@ -127,6 +130,7 @@ export default function Home() {
   const services = useServices()
   const fleet = useFleet()
   const projects = useProjects()
+  const gallery = useGallery()
   const clients = useArray('home.clients', ['ZEN HILLS', 'OMNIDIOR IMMOBILIER', 'ZOYA · ZENATA', 'BLUE VALLEY'])
   const introPoints = useArray('home.intro.points', [
     'Étude de terrain et implantation topographique',
@@ -145,6 +149,7 @@ export default function Home() {
   const [methodTitle1, methodTitle2] = useSectionTitle('home.method', 'Un chantier maîtrisé, ', 'phase par phase.')
   const [fleetTitle1, fleetTitle2] = useSectionTitle('home.fleet', 'Des machines prêtes. ', 'Des conducteurs expérimentés.')
   const [projTitle1, projTitle2] = useSectionTitle('home.projects', 'Des chantiers réels, ', 'des repères concrets.')
+  const [galTitle1, galTitle2] = useSectionTitle('home.gallery', 'Notre terrain, ', 'notre réalité.')
   const [valTitle1, valTitle2] = useSectionTitle('home.values', 'Ce qui ne se négocie pas ', 'sur un chantier.')
 
   const featured = projects.slice(0, 3)
@@ -152,13 +157,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-bg">
-          <img
-            src={useText('home.hero.image', '/images/hero.webp')}
-            alt={useText('home.hero.imageAlt', 'Pelle hydraulique Power Terass sur un chantier de terrassement au Maroc')}
-            fetchPriority="high"
-          />
-        </div>
+        <HeroSlider />
         <div className="hero-overlay" />
 
         <div className="container hero-inner">
@@ -284,7 +283,7 @@ export default function Home() {
               <div className="intro-img">
                 <img
                   src={useText('home.intro.image', '/images/about.webp')}
-                  alt={useText('home.intro.imageAlt', 'Pelle hydraulique chargeant un camion sur un chantier Power Terass')}
+                  alt={useText('home.intro.imageAlt', 'Équipe Power Terass et pelle CAT 323D lors de la pose d’une conduite')}
                   loading="lazy"
                 />
               </div>
@@ -384,7 +383,7 @@ export default function Home() {
               <div className="method-media">
                 <img
                   src={useText('home.method.image', '/images/method.webp')}
-                  alt={useText('home.method.imageAlt', 'Topographe relevant le terrain avec une station totale sur un chantier de terrassement')}
+                  alt={useText('home.method.imageAlt', 'Pelle hydraulique et trépied de topographie en bord de tranchée sur un chantier Power Terass')}
                   loading="lazy"
                 />
                 <div className="method-float">
@@ -449,7 +448,7 @@ export default function Home() {
               <div className="fleet-visual">
                 <img
                   src={useText('home.fleet.image', '/images/fleet.webp')}
-                  alt={useText('home.fleet.imageAlt', 'Flotte de pelles hydrauliques et de camions Power Terass au lever du jour')}
+                  alt={useText('home.fleet.imageAlt', 'Deux pelles CAT 336D et camions-bennes sur un chantier de terrassement Power Terass')}
                   loading="lazy"
                 />
                 <div className="fleet-visual-card">
@@ -528,6 +527,38 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section home-gallery-section" id="galerie">
+        <div className="container">
+          <div className="section-head">
+            <Reveal>
+              <div>
+                <p className="eyebrow">{useText('home.gallery.eyebrow', 'Chantiers en images')}</p>
+                <h2>
+                  {galTitle1}
+                  <span className="accent-dark">{galTitle2}</span>
+                </h2>
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="section-head-side">
+                <p>
+                  {useText(
+                    'home.gallery.text',
+                    'Pelles, tranchées, conduites et enrobés : des photos prises sur nos chantiers, au plus près du terrain.',
+                  )}
+                </p>
+                <Link to="/realisations#galerie" className="text-link">
+                  {useText('home.gallery.cta', 'Voir toute la galerie')}
+                  <ArrowUpRight size={17} />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+
+          <Gallery items={gallery} limit={6} showFilters={false} />
         </div>
       </section>
 

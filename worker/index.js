@@ -50,6 +50,16 @@ export const TABLES = [
     ],
   },
   {
+    table: 'slides',
+    label: 'Slider (accueil)',
+    fields: [
+      { key: 'image', type: 'image', required: true },
+      { key: 'alt', type: 'text', required: true },
+      { key: 'title', type: 'text' },
+      { key: 'caption', type: 'text' },
+    ],
+  },
+  {
     table: 'gallery',
     label: 'Galerie',
     fields: [
@@ -57,6 +67,7 @@ export const TABLES = [
       { key: 'alt', type: 'text', required: true },
       { key: 'title', type: 'text' },
       { key: 'caption', type: 'text' },
+      { key: 'category', type: 'select', options: ['Terrassement', 'Réseaux', 'Voirie'] },
       { key: 'layout', type: 'select', options: ['wide', 'tall'] },
     ],
   },

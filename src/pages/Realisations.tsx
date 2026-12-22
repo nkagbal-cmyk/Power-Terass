@@ -3,6 +3,7 @@ import { Check } from 'lucide-react'
 import type { Project } from '../data'
 import { usePageMeta } from '../components/usePageMeta'
 import { Reveal } from '../components/Reveal'
+import { Gallery } from '../components/Gallery'
 import { CTASection, ContentPageHero, ProjectCard } from '../components/Sections'
 import { useSectionTitle } from '../components/useSectionTitle'
 import { useGallery, useProjects, useText } from '../components/useSiteData'
@@ -175,7 +176,7 @@ export default function Realisations() {
               </article>
             </Reveal>
           )}
-          <div className="gallery-block">
+          <div className="gallery-block" id="galerie">
             <Reveal>
               <div className="gallery-head">
                 <div>
@@ -188,28 +189,12 @@ export default function Realisations() {
                 <p>
                   {useText(
                     'realisations.gallery.text',
-                    'Pelles, bulldozers, tranchées et camions : quelques instants de chantier, au plus près du terrain.',
+                    'Pelles, tranchées, conduites et enrobés : des photos prises sur nos chantiers, au plus près du terrain.',
                   )}
                 </p>
               </div>
             </Reveal>
-            <div className="gallery-grid">
-              {gallery.map((item, index) => (
-                <Reveal
-                  key={item.image}
-                  delay={index * 80}
-                  className={`gallery-item gallery-item--${item.layout}`}
-                >
-                  <figure>
-                    <img src={item.image} alt={item.alt} loading="lazy" />
-                    <figcaption>
-                      <span>{item.caption}</span>
-                      <strong>{item.title}</strong>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </div>
+            <Gallery items={gallery} />
           </div>
         </div>
       </section>
