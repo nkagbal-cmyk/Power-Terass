@@ -1,10 +1,8 @@
 {
-  "entrypoint": "worker/index.js",
+  "entrypoint": "worker.bundle.js",
   "compatibilityDate": "2026-12-20",
   "modules": [
-    { "name": "worker/index.js", "type": "esm", "path": "worker/index.js" },
-    { "name": "worker/defaults.js", "type": "esm", "path": "worker/defaults.js" },
-    { "name": "worker/store.js", "type": "esm", "path": "worker/store.js" }
+    { "name": "worker.bundle.js", "type": "esm", "path": "worker.bundle.js" }
   ],
   "assetsDirectory": "dist",
   "spa": true

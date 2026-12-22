@@ -483,10 +483,7 @@ function getAuth(env) {
     return env.AUTH
   }
   if (authCache && authCache.clientId === clientId && authCache.origin === origin) return authCache.auth
-  let auth = null
-  if (typeof env.createFreebuffAuth === 'function') {
-    auth = env.createFreebuffAuth({ clientId, issuer: env.FREEBUFF_ISSUER, baseUrl: origin })
-  }
+  const auth = createFreebuffAuth({ clientId, issuer: env.FREEBUFF_ISSUER, baseUrl: origin })
   authCache = { clientId, origin, source: auth, auth }
   return auth
 }
