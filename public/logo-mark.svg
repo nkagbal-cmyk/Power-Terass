@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" fill="none">
+  <defs>
+    <linearGradient id="arm" x1="38" y1="30" x2="900" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2E8E3F"/>
+      <stop offset=".38" stop-color="#4CB33C"/>
+      <stop offset=".72" stop-color="#6FC738"/>
+      <stop offset="1" stop-color="#86CE2F"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="409" y1="298" x2="998" y2="558" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#D9DDE0"/>
+      <stop offset=".52" stop-color="#8F959B"/>
+      <stop offset=".74" stop-color="#F3F5F6"/>
+      <stop offset="1" stop-color="#A6ABB0"/>
+    </linearGradient>
+    <linearGradient id="piece" x1="160" y1="230" x2="360" y2="558" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#D5D9DC"/>
+      <stop offset="1" stop-color="#989EA5"/>
+    </linearGradient>
+    <mask id="armMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="562">
+      <rect width="1000" height="562" fill="#000"/>
+      <path fill="#fff" d="M38 284C24 210 34 120 66 68 96 20 150 2 188 16c38 14 58 48 60 88l34-2v54c-32 0-62 8-92 24-38 22-72 50-102 74-20 16-38 26-50 30Z"/>
+      <path fill="#fff" d="M250 96 280 34c26-20 54-28 72-14l20 14 76-12 70 4 30-18 26 14 314 18c18 2 26 14 20 32-12 42-30 102-56 176 4-54-4-86-44-86H252Z"/>
+      <circle cx="326" cy="24" r="6.5" fill="#000"/>
+      <circle cx="718" cy="44" r="7" fill="#000"/>
+      <circle cx="256" cy="121" r="7.5" fill="#000"/>
+      <path fill="#000" d="M296 68 386 76 372 102 284 96Z"/>
+      <path fill="#000" d="M356 50 612 44 398 80Z"/>
+    </mask>
+  </defs>
+
+  <!-- Bras et cabine de la pelle -->
+  <g mask="url(#armMask)">
+    <rect x="20" y="0" width="900" height="270" fill="url(#arm)"/>
+    <path
+      fill="none"
+      stroke="#DAFF98"
+      stroke-opacity=".4"
+      stroke-width="3"
+      stroke-linecap="round"
+      d="M288 36c24-18 50-24 66-12l20 14 76-12 70 4 30-18 26 14 310 18"
+    />
+  </g>
+
+  <!-- P argenté -->
+  <path
+    fill="url(#metal)"
+    fill-rule="evenodd"
+    d="M409 298H760C858 298 928 244 942 64C974 132 1000 188 998 246C994 358 914 428 790 428H569V558H409V298ZM569 342H742C818 342 864 358 882 382C864 400 818 406 744 406H569V342Z"
+  />
+  <path
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-opacity=".55"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    d="M760 300C856 298 925 242 940 78"
+  />
+
+  <!-- Tas de gravats -->
+  <path
+    fill="url(#piece)"
+    d="M0 558C16 538 30 522 48 518 62 514 72 514 82 502 94 486 104 468 118 456 132 446 142 434 154 422L174 398C182 388 192 388 198 400 206 418 214 438 230 448 246 454 260 462 272 476 282 488 294 494 312 500 334 508 354 528 378 558H0Z"
+  />
+
+  <!-- Projections de terre et gravats -->
+  <path fill="url(#piece)" d="M236 230c8-5 18-2 20 6 2 9-4 17-12 18-8 1-15-5-15-12 0-5 2-9 7-12Z"/>
+  <path fill="url(#piece)" d="M162 272c2-16 16-28 34-28 18 0 32 10 34 24 2 14-8 26-24 30-16 4-34 0-40-10-3-5-4-10-4-16Z"/>
+  <path fill="url(#piece)" d="M176 338c0-12 10-22 24-22 12 0 22 8 24 20 2 12-6 24-20 26-14 2-26-6-28-18v-6Z"/>
+  <path fill="url(#piece)" d="M248 312c0-8 6-14 14-14s13 6 12 14c-1 8-7 14-15 13-7-1-11-6-11-13Z"/>
+  <path fill="url(#piece)" d="M253 384c0-7 5-12 12-12s11 5 11 12-5 12-12 12-11-5-11-12Z"/>
+  <path fill="url(#piece)" d="M310 398c0-16 10-28 26-28 14 0 24 10 26 24 2 14-4 28-18 34-12 5-26 0-31-10-3-6-3-13-3-20Z"/>
+</svg>
