@@ -43,7 +43,7 @@ export const company = {
   cnss: '5249098',
   patente: '27907066',
   hours: 'Lun – Sam · 09h00 – 17h00',
-  coverage: 'Témara · Rabat · Casablanca · Zenata · Skhirat-Témara',
+  coverage: 'Tout le Maroc',
 }
 
 export const navigation = [

@@ -72,8 +72,6 @@ const LABELS: Record<string, string> = {
   'comparison.rows': 'Lignes du tableau ZOYA',
   'estimate.presets': 'Types de travaux de l’estimateur',
   'estimate.hypotheses': 'Hypothèses affichées',
-  'access.machines': 'Engins testés (gabarits)',
-  'access.defaults': 'Valeurs par défaut des champs',
 }
 
 function labelFor(key: string, fallback: string) {
@@ -491,7 +489,7 @@ const GROUPS: { id: string; label: string; prefixes: string[] }[] = [
   { id: 'company', label: 'Entreprise', prefixes: ['company.'] },
   { id: 'seo', label: 'Recherche Google (SEO)', prefixes: ['seo.'] },
   { id: 'home', label: 'Accueil', prefixes: ['home.'] },
-  { id: 'sections', label: 'Sections outil (accueil)', prefixes: ['comparison.', 'estimate.', 'access.', 'formsuivi.', 'faq.'] },
+  { id: 'sections', label: 'Sections outil (accueil)', prefixes: ['comparison.', 'estimate.', 'formsuivi.', 'faq.'] },
   { id: 'pages', label: 'Pages internes', prefixes: ['services.', 'engins.', 'realisations.', 'apropos.', 'contact.', 'cta.'] },
   { id: 'footer', label: 'Pied de page', prefixes: ['footer.'] },
 ]

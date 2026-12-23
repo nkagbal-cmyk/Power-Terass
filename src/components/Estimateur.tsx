@@ -8,58 +8,78 @@ import { useText, useValue } from './useSiteData'
 type Preset = {
   id: string
   label: string
+  fields: string[]
+  result: string
+  note: string
+}
+
+type FieldDef = {
+  label: string
   unit: string
-  unitLabel: string
   min: number
   max: number
-  defaultLength: number
-  defaultWidth?: number
-  defaultDepth: number
-  note: string
+  step: number
+  initial: number
+}
+
+const FIELDS: Record<string, FieldDef> = {
+  area: { label: 'Surface', unit: 'm²', min: 100, max: 20000, step: 50, initial: 400 },
+  length: { label: 'Longueur', unit: 'm', min: 10, max: 2000, step: 10, initial: 200 },
+  width: { label: 'Largeur', unit: 'm', min: 0.6, max: 12, step: 0.1, initial: 1.2 },
+  depth: { label: 'Profondeur', unit: 'm', min: 0.3, max: 8, step: 0.1, initial: 1.8 },
 }
 
 const DEFAULT_PRESETS: Preset[] = [
   {
-    id: 'plateforme',
-    label: 'Plateforme / fouille',
-    unit: 'm²',
-    unitLabel: 'Surface de la plateforme',
-    min: 100,
-    max: 5000,
-    defaultLength: 400,
-    defaultDepth: 2.5,
-    note: 'Fouille en pleine masse entre deux niveaux.',
+    id: 'terrassement',
+    label: 'Terrassement',
+    fields: ['length', 'width', 'depth'],
+    result: 'volume',
+    note: 'Fouille en pleine masse ou en tranchée entre deux niveaux.',
   },
   {
-    id: 'tranchee',
-    label: 'Tranchée réseaux',
-    unit: 'ml',
-    unitLabel: 'Longueur de la tranchée',
-    min: 20,
-    max: 2000,
-    defaultLength: 200,
-    defaultWidth: 1.2,
-    defaultDepth: 1.8,
-    note: 'Tranchée blindée avec remblai sélectionné.',
+    id: 'remblai',
+    label: 'Remblai',
+    fields: ['length', 'width', 'depth'],
+    result: 'remblai',
+    note: 'Apport de grave ou de sable et compactage par couches.',
   },
   {
     id: 'voirie',
-    label: 'Voirie à réfectionner',
-    unit: 'm²',
-    unitLabel: 'Surface de chaussée',
-    min: 100,
-    max: 10000,
-    defaultLength: 600,
-    defaultWidth: 6,
-    defaultDepth: 0.6,
-    note: 'Démolition et réfection de chaussée existante.',
+    label: 'Voirie',
+    fields: ['length', 'width', 'depth'],
+    result: 'tonnage',
+    note: 'Couche de forme ou d’enrobé sur chaussée existante.',
+  },
+  {
+    id: 'beton',
+    label: 'Ouvrage béton',
+    fields: ['length', 'width', 'depth'],
+    result: 'beton',
+    note: 'Béton armé pour un ouvrage ou un mur de soutènement.',
+  },
+  {
+    id: 'demolition',
+    label: 'Démolition',
+    fields: ['area', 'depth'],
+    result: 'deblais',
+    note: 'Démolition de chaussée ou de dalle, gravats évacués.',
+  },
+  {
+    id: 'location',
+    label: 'Location d’engin',
+    fields: ['area', 'depth'],
+    result: 'duree',
+    note: 'Pelle, chargeuse ou camion, avec chauffeur.',
   },
 ]
 
 const DEFAULT_HYPOTHESES = [
   'Volume foisonné = volume en place × {foisonnement}',
   'Camion-benne 8x4 de {camion} m³',
-  'Facilité d’accès, nature du sol et pente à confirmer sur site',
+  'Engin de terrassement : {rendement} m³ par jour',
+  'Densité de l’enrobé : 2,4 t/m³',
+  'Nature du sol et pente à confirmer sur site',
 ]
 
 const fmt = (value: number, digits = 0) =>
@@ -75,38 +95,79 @@ function clamp(value: number, min: number, max: number) {
 const num = (value: unknown, fallback: number) =>
   typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : fallback
 
+/** Valide les types de travaux du back-office (anciens et nouveaux). */
+function readPresets(raw: unknown): Preset[] {
+  if (!Array.isArray(raw)) return DEFAULT_PRESETS
+  const list = raw
+    .map((item): Preset | null => {
+      if (!item || typeof item !== 'object') return null
+      const p = item as Record<string, unknown>
+      const kind = Array.isArray(p.fields) && p.fields.length > 0
+      // Ancien format (avant la refonte) : id + unitLabel + defaultLength/defaultWidth/defaultDepth.
+      if (!kind && typeof p.id === 'string' && typeof p.defaultLength === 'number') {
+        const id = p.id as string
+        let fields = ['length', 'width', 'depth']
+        if (id === 'plateforme') fields = ['area', 'depth']
+        if (id === 'voirie') fields = ['length', 'width', 'depth']
+        return {
+          id,
+          label: typeof p.label === 'string' ? p.label : id,
+          fields,
+          result: id === 'tranchee' ? 'volume' : id === 'voirie' ? 'tonnage' : 'volume',
+          note: typeof p.note === 'string' ? p.note : '',
+        }
+      }
+      if (!kind) return null
+      return {
+        id: typeof p.id === 'string' ? p.id : `preset-${Math.random().toString(36).slice(2, 8)}`,
+        label: typeof p.label === 'string' ? p.label : 'Travaux',
+        fields: (p.fields as unknown[]).filter((f): f is string => typeof f === 'string' && f in FIELDS),
+        result: typeof p.result === 'string' ? p.result : 'volume',
+        note: typeof p.note === 'string' ? p.note : '',
+      }
+    })
+    .filter((p): p is Preset => p !== null && p.fields.length > 0)
+  return list.length > 0 ? list : DEFAULT_PRESETS
+}
+
 export function Estimateur() {
-  const rawPresets = useValue('estimate.presets', null) as Preset[] | null
-  const presets = Array.isArray(rawPresets) && rawPresets.length > 0 ? rawPresets : DEFAULT_PRESETS
+  const presets = readPresets(useValue('estimate.presets', null))
   const foisonnement = num(useValue('estimate.foisonnement', 1.25), 1.25)
   const capaciteCamion = num(useValue('estimate.camion', 16), 16)
   const rendement = num(useValue('estimate.rendement', 900), 900)
-  const hypotheses = useValue('estimate.hypotheses', DEFAULT_HYPOTHESES) as string[]
+  const rawHypotheses = useValue('estimate.hypotheses', null)
+  const hypotheses = Array.isArray(rawHypotheses) && rawHypotheses.length > 0
+    ? (rawHypotheses as string[])
+    : DEFAULT_HYPOTHESES
 
   const [presetId, setPresetId] = useState(presets[0].id)
-  const [length, setLength] = useState(presets[0].defaultLength)
-  const [width, setWidth] = useState(presets[0].defaultWidth ?? 0)
-  const [depth, setDepth] = useState(presets[0].defaultDepth)
+  const [values, setValues] = useState<Record<string, number>>(() => initialValues(presets[0]))
 
   const preset = presets.find((item) => item.id === presetId) ?? presets[0]
 
   const selectPreset = (next: Preset) => {
     setPresetId(next.id)
-    setLength(next.defaultLength)
-    setWidth(next.defaultWidth ?? 0)
-    setDepth(next.defaultDepth)
+    setValues(initialValues(next))
   }
 
-  const area = preset.id === 'tranchee' ? length * width : length
-  const volume = area * depth
+  const v = (key: string) => values[key] ?? FIELDS[key]?.initial ?? 0
+  const area = preset.fields.includes('area') ? v('area') : v('length') * (preset.fields.includes('width') ? v('width') : 1)
+  const volume = area * v('depth')
   const volumeFoisonne = volume * foisonnement
   const rotations = Math.ceil(volumeFoisonne / capaciteCamion)
   const camions = Math.ceil(rotations / 6)
-  const jours = Math.max(0.5, Math.round((volume / rendement) * 2) / 2)
+  const joursPelle = Math.max(0.5, Math.round((volume / rendement) * 2) / 2)
 
-  const summary = `Estimation : ${preset.label.toLowerCase()}, ${fmt(volume)} m³ en place (${fmt(volumeFoisonne)} m³ foisonnés, ${rotations} rotations de camion).`
+  const result = buildResult(
+    preset.result,
+    { area, volume, volumeFoisonne, rotations, camions, joursPelle },
+    capaciteCamion,
+    rendement,
+  )
 
-  const [title1, title2] = useSectionTitle('estimate', 'Estimez le volume de terre ', 'en quelques secondes.')
+  const summary = `Estimation : ${preset.label.toLowerCase()}, ${result.value.toLowerCase()} (${result.sentence}).`
+
+  const [title1, title2] = useSectionTitle('estimate', 'Estimez votre chantier ', 'en quelques secondes.')
 
   return (
     <section className="section estimate-section" id="estimation">
@@ -126,7 +187,7 @@ export function Estimateur() {
               <p>
                 {useText(
                   'estimate.sideText',
-                  'Choisissez le type de travaux et ajustez les dimensions. Vous obtenez le volume en place, le volume foisonné et le nombre de camions, pour préparer votre demande de devis.',
+                  'Choisissez le type de travaux et ajustez les dimensions. Vous obtenez le volume, le tonnage, la durée ou le béton nécessaire, pour préparer votre demande de devis.',
                 )}
               </p>
               <Link to="/contact" className="text-link text-link--light">
@@ -156,81 +217,47 @@ export function Estimateur() {
               <p className="estimate-note">{preset.note}</p>
 
               <div className="estimate-fields">
-                <label className="estimate-field">
-                  <span>{preset.unitLabel}</span>
-                  <div className="estimate-input">
-                    <input
-                      type="number"
-                      min={preset.min}
-                      max={preset.max}
-                      step={preset.id === 'tranchee' ? 10 : 50}
-                      value={length}
-                      onChange={(e) =>
-                        setLength(clamp(Number(e.target.value) || 0, preset.min, preset.max))
-                      }
-                    />
-                    <em>{preset.unit}</em>
-                  </div>
-                </label>
-
-                {preset.id === 'tranchee' && (
-                  <label className="estimate-field">
-                    <span>Largeur de la tranchée</span>
-                    <div className="estimate-input">
-                      <input
-                        type="number"
-                        min={0.6}
-                        max={4}
-                        step={0.1}
-                        value={width}
-                        onChange={(e) => setWidth(clamp(Number(e.target.value) || 0, 0.6, 4))}
-                      />
-                      <em>m</em>
-                    </div>
-                  </label>
-                )}
-
-                <label className="estimate-field">
-                  <span>Profondeur</span>
-                  <div className="estimate-input">
-                    <input
-                      type="number"
-                      min={0.3}
-                      max={8}
-                      step={0.1}
-                      value={depth}
-                      onChange={(e) => setDepth(clamp(Number(e.target.value) || 0, 0.3, 8))}
-                    />
-                    <em>m</em>
-                  </div>
-                </label>
+                {preset.fields.map((key) => {
+                  const def = FIELDS[key]
+                  return (
+                    <label className="estimate-field" key={key}>
+                      <span>{def.label}</span>
+                      <div className="estimate-input">
+                        <input
+                          type="number"
+                          min={def.min}
+                          max={def.max}
+                          step={def.step}
+                          value={v(key)}
+                          onChange={(e) =>
+                            setValues((prev) => ({
+                              ...prev,
+                              [key]: clamp(Number(e.target.value) || 0, def.min, def.max),
+                            }))
+                          }
+                        />
+                        <em>{def.unit}</em>
+                      </div>
+                    </label>
+                  )
+                })}
               </div>
             </div>
 
             <div className="estimate-result" aria-live="polite">
               <div className="estimate-result-main">
-                <span>Volume en place</span>
+                <span>{result.label}</span>
                 <strong>
-                  {fmt(volume)} <small>m³</small>
+                  {result.value} <small>{result.unit}</small>
                 </strong>
               </div>
               <div className="estimate-result-grid">
-                <div>
-                  <strong>{fmt(volumeFoisonne)} m³</strong>
-                  <span>Volume foisonné</span>
-                </div>
-                <div>
-                  <strong>{rotations}</strong>
-                  <span>Rotations de camion</span>
-                </div>
-                <div>
-                  <strong>{camions}</strong>
-                  <span>Camions 8x4 ({capaciteCamion} m³)</span>
-                </div>
-                <div>
-                  <strong>≈ {fmt(jours, 1)} j</strong>
-                  <span>De pelle (ordre de grandeur)</span>
-                </div>
+                {result.cells.map((cell) => (
+                  <div key={cell.label}>
+                    <strong>{cell.value}</strong>
+                    <span>{cell.label}</span>
+                  </div>
+                ))}
               </div>
               <div className="estimate-result-actions">
                 <Link to={`/contact?estimation=${encodeURIComponent(summary)}`} className="btn btn--primary">
@@ -244,7 +271,8 @@ export function Estimateur() {
                     <Check size={13} strokeWidth={3} />{' '}
                     {line
                       .replace('{foisonnement}', String(foisonnement).replace('.', ','))
-                      .replace('{camion}', String(capaciteCamion))}
+                      .replace('{camion}', String(capaciteCamion))
+                      .replace('{rendement}', fmt(rendement))}
                   </li>
                 ))}
               </ul>
@@ -254,4 +282,127 @@ export function Estimateur() {
       </div>
     </section>
   )
+}
+
+function initialValues(preset: Preset): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const key of preset.fields) out[key] = FIELDS[key].initial
+  return out
+}
+
+type ResultInput = {
+  area: number
+  volume: number
+  volumeFoisonne: number
+  rotations: number
+  camions: number
+  joursPelle: number
+}
+
+/** Traduit le résultat choisi pour le type de travaux. */
+function buildResult(
+  kind: string,
+  data: ResultInput,
+  capacite: number,
+  rendement: number,
+): { label: string; value: string; unit: string; sentence: string; cells: { value: string; label: string }[] } {
+  const { area, volume, volumeFoisonne, rotations, camions, joursPelle } = data
+
+  switch (kind) {
+    case 'remblai': {
+      const grave = area * 1.9
+      const rot = Math.ceil(volumeFoisonne / capacite)
+      return {
+        label: 'Volume à mettre en œuvre',
+        value: fmt(volume),
+        unit: 'm³',
+        sentence: `${fmt(volume)} m³ à mettre en œuvre, environ ${fmt(grave)} t de grave (densité 1,9 t/m³)`,
+        cells: [
+          { value: `${fmt(grave)} t`, label: 'Grave ou sable (densité 1,9 t/m³)' },
+          { value: `${rot}`, label: 'Rotations de camion' },
+          { value: `≈ ${fmt(joursPelle, 1)} j`, label: 'De pelle (ordre de grandeur)' },
+          { value: `${fmt(volume * 1.05)} m³`, label: 'Avec 5 % de perte au compactage' },
+        ],
+      }
+    }
+    case 'tonnage': {
+      const enrobe = area * 2.4
+      const forme = area * 2.1
+      const rot = Math.ceil(volumeFoisonne / capacite)
+      return {
+        label: 'Tonnage estimé',
+        value: fmt(enrobe),
+        unit: 't',
+        sentence: `${fmt(enrobe)} t d’enrobé (2,4 t/m³) et ${fmt(forme)} t de couche de forme (2,1 t/m³)`,
+        cells: [
+          { value: `${fmt(enrobe)} t`, label: 'Enrobé (densité 2,4 t/m³)' },
+          { value: `${fmt(forme)} t`, label: 'Couche de forme (densité 2,1 t/m³)' },
+          { value: `${fmt(volume)} m³`, label: 'Volume en place' },
+          { value: `${rot}`, label: 'Rotations de camion' },
+        ],
+      }
+    }
+    case 'beton': {
+      const beton = volume * 1.05
+      const acier = beton * 80
+      const rot = Math.ceil(beton / 6)
+      return {
+        label: 'Volume de béton',
+        value: fmt(beton),
+        unit: 'm³',
+        sentence: `${fmt(beton)} m³ de béton (5 % de perte), environ ${fmt(acier)} kg d’acier`,
+        cells: [
+          { value: `${fmt(beton)} m³`, label: 'Béton (avec 5 % de perte)' },
+          { value: `${fmt(acier)} kg`, label: 'Acier estimé (80 kg/m³)' },
+          { value: `${rot}`, label: 'Rotations de toupie (6 m³)' },
+          { value: `${fmt(area)} m²`, label: 'Surface de coffrage' },
+        ],
+      }
+    }
+    case 'demolition': {
+      const gravats = volumeFoisonne
+      const rot = Math.ceil(gravats / capacite)
+      const camionsJours = Math.ceil(rot / 6)
+      return {
+        label: 'Gravats à évacuer',
+        value: fmt(gravats),
+        unit: 'm³',
+        sentence: `${fmt(gravats)} m³ de gravats, ${rot} rotations de camion`,
+        cells: [
+          { value: `${fmt(gravats)} m³`, label: 'Gravats foisonnés' },
+          { value: `${rot}`, label: 'Rotations de camion' },
+          { value: `${camionsJours}`, label: `Camions 8x4 (${capacite} m³)` },
+          { value: `${fmt(volume)} m³`, label: 'Béton en place' },
+        ],
+      }
+    }
+    case 'duree': {
+      const jours = Math.max(0.5, Math.round((volume / rendement) * 2) / 2)
+      return {
+        label: 'Durée estimée',
+        value: fmt(jours, 1),
+        unit: 'jours',
+        sentence: `environ ${fmt(jours, 1)} jours de pelle (${fmt(rendement)} m³/jour)`,
+        cells: [
+          { value: `${fmt(volume)} m³`, label: 'Volume à traiter' },
+          { value: `${fmt(jours, 1)} j`, label: 'Pelle hydraulique (ordre de grandeur)' },
+          { value: `${rotations}`, label: 'Rotations de camion' },
+          { value: `${camions}`, label: `Camions 8x4 (${capacite} m³)` },
+        ],
+      }
+    }
+    default:
+      return {
+        label: 'Volume en place',
+        value: fmt(volume),
+        unit: 'm³',
+        sentence: `${fmt(volume)} m³ en place (${fmt(volumeFoisonne)} m³ foisonnés, ${rotations} rotations de camion)`,
+        cells: [
+          { value: `${fmt(volumeFoisonne)} m³`, label: 'Volume foisonné' },
+          { value: `${rotations}`, label: 'Rotations de camion' },
+          { value: `${camions}`, label: `Camions 8x4 (${capacite} m³)` },
+          { value: `≈ ${fmt(joursPelle, 1)} j`, label: 'De pelle (ordre de grandeur)' },
+        ],
+      }
+  }
 }

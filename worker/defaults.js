@@ -24,14 +24,14 @@ export const DEFAULT_CONTENT = {
   'company.cnss': '5249098',
   'company.patente': '27907066',
   'company.hours': 'Lun – Sam · 09h00 – 17h00',
-  'company.coverage': 'Témara · Rabat · Casablanca · Zenata · Skhirat-Témara',
+  'company.coverage': 'Tout le Maroc',
   'company.footerText':
     "Entreprise marocaine de terrassements généraux, VRD, réseaux et location d'engins BTP avec chauffeur. Basée à Témara, au service des promoteurs, entreprises et maîtres d'ouvrage.",
 
   // ---------- Recherche (SEO) : titres et descriptions par page ----------
   'seo.home.title': "Power Terass — Terrassement, VRD & location d'engins BTP au Maroc",
   'seo.home.description':
-    "Entreprise marocaine de terrassement, VRD, réseaux, fouilles profondes et location d'engins BTP avec chauffeur. Basée à Témara, nous intervenons sur le Grand Casablanca et tout le Maroc.",
+    "Entreprise marocaine de terrassement, VRD, réseaux, fouilles profondes et location d'engins BTP avec chauffeur. Basée à Témara, nous intervenons sur tout le Maroc.",
   'seo.services.title': 'Nos services — Terrassement, VRD, réseaux & engins | Power Terass',
   'seo.services.description':
     "Terrassements généraux, terrassement rocheux, fouilles profondes, VRD et voiries, réseaux et assainissement, fossés de protection et eaux pluviales, location d'engins avec chauffeur, démolition et ouvrages : découvrez les prestations Power Terass.",
@@ -181,95 +181,66 @@ export const DEFAULT_CONTENT = {
   'estimate.title1': 'Estimez le volume de terre ',
   'estimate.title2': 'en quelques secondes.',
   'estimate.sideText':
-    'Choisissez le type de travaux et ajustez les dimensions. Vous obtenez le volume en place, le volume foisonné et le nombre de camions, pour préparer votre demande de devis.',
+    'Choisissez le type de travaux et ajustez les dimensions. Vous obtenez le volume, le tonnage, la durée ou le béton nécessaire, pour préparer votre demande de devis.',
   'estimate.link': 'Demander un devis',
   'estimate.foisonnement': 1.25,
   'estimate.camion': 16,
   'estimate.rendement': 900,
   'estimate.cta': 'Envoyer cette estimation',
+  // Ordre des champs : length (longueur), width (largeur), depth (profondeur), area (surface).
+  // result : volume, remblai, tonnage, beton, deblais, duree.
   'estimate.presets': [
     {
-      id: 'plateforme',
-      label: 'Plateforme / fouille',
-      unit: 'm²',
-      unitLabel: 'Surface de la plateforme',
-      min: 100,
-      max: 5000,
-      defaultLength: 400,
-      defaultWidth: 0,
-      defaultDepth: 2.5,
-      note: 'Fouille en pleine masse entre deux niveaux.',
+      id: 'terrassement',
+      label: 'Terrassement',
+      fields: ['length', 'width', 'depth'],
+      result: 'volume',
+      note: 'Fouille en pleine masse ou en tranchée entre deux niveaux.',
     },
     {
-      id: 'tranchee',
-      label: 'Tranchée réseaux',
-      unit: 'ml',
-      unitLabel: 'Longueur de la tranchée',
-      min: 20,
-      max: 2000,
-      defaultLength: 200,
-      defaultWidth: 1.2,
-      defaultDepth: 1.8,
-      note: 'Tranchée blindée avec remblai sélectionné.',
+      id: 'remblai',
+      label: 'Remblai',
+      fields: ['length', 'width', 'depth'],
+      result: 'remblai',
+      note: 'Apport de grave ou de sable et compactage par couches.',
     },
     {
       id: 'voirie',
-      label: 'Voirie à réfectionner',
-      unit: 'm²',
-      unitLabel: 'Surface de chaussée',
-      min: 100,
-      max: 10000,
-      defaultLength: 600,
-      defaultWidth: 6,
-      defaultDepth: 0.6,
-      note: 'Démolition et réfection de chaussée existante.',
+      label: 'Voirie',
+      fields: ['length', 'width', 'depth'],
+      result: 'tonnage',
+      note: 'Couche de forme ou d’enrobé sur chaussée existante.',
+    },
+    {
+      id: 'beton',
+      label: 'Ouvrage béton',
+      fields: ['length', 'width', 'depth'],
+      result: 'beton',
+      note: 'Béton armé pour un ouvrage ou un mur de soutènement.',
+    },
+    {
+      id: 'demolition',
+      label: 'Démolition',
+      fields: ['area', 'depth'],
+      result: 'deblais',
+      note: 'Démolition de chaussée ou de dalle, gravats évacués.',
+    },
+    {
+      id: 'location',
+      label: 'Location d’engin',
+      fields: ['area', 'depth'],
+      result: 'duree',
+      note: 'Pelle, chargeuse ou camion, avec chauffeur.',
     },
   ],
   'estimate.hypotheses': [
     'Volume foisonné = volume en place × {foisonnement}',
     'Camion-benne 8x4 de {camion} m³',
-    'Facilité d’accès, nature du sol et pente à confirmer sur site',
+    'Engin de terrassement : {rendement} m³ par jour',
+    'Densité de l’enrobé : 2,4 t/m³',
+    'Nature du sol et pente à confirmer sur site',
   ],
 
-  'access.eyebrow': 'Accès au chantier',
-  'access.title1': 'Votre accès laisse-t-il passer ',
-  'access.title2': 'l’engin ?',
-  'access.sideText':
-    'Entrez la largeur de votre portail, la hauteur libre (câbles, portique) et la charge admise par le sol ou l’ouvrage. Nous affichons les engins compatibles. Les chiffres restent indicatifs : notre équipe confirme à la visite.',
-  'access.widthLabel': 'Largeur de passage',
-  'access.heightLabel': 'Hauteur libre',
-  'access.weightLabel': 'Charge admise',
-  'access.defaults': { width: 4, height: 4.5, weight: 40 },
-  'access.machines': [
-    {
-      name: 'Pelle hydraulique 25–40 t',
-      use: 'Terrassement, chargement, rippage',
-      width: 3.4,
-      height: 3.3,
-      weight: 40,
-    },
-    {
-      name: 'Pelle 30 t équipée BRH',
-      use: 'Brise-roche hydraulique, bancs cimentés',
-      width: 3.4,
-      height: 3.5,
-      weight: 38,
-    },
-    {
-      name: 'Camion-benne 8x4',
-      use: 'Évacuation des déblais',
-      width: 2.55,
-      height: 3.5,
-      weight: 32,
-    },
-    {
-      name: 'Chargeuse sur pneus',
-      use: 'Reprise des stocks, entretien des pistes',
-      width: 3.0,
-      height: 3.4,
-      weight: 20,
-    },
-  ],
 
   'formsuivi.eyebrow': 'Demander un devis',
   'formsuivi.title1': 'Ce qui vous attend ',
@@ -302,8 +273,8 @@ export const DEFAULT_CONTENT = {
   'services.hero.lead':
     'Chaque prestation peut être réalisée seule ou intégrée à un lot plus large. Dans tous les cas, un interlocuteur unique suit le chantier, du premier relevé à la réception.',
   'services.hero.badges': [
-    'Grand Casablanca',
-    'Rabat · Témara',
+    'Tout le Maroc',
+    'Terrassement · VRD · Réseaux',
     'Chantiers privés & promoteurs',
   ],
   'services.hero.cta': 'Parler de ce besoin',
@@ -327,7 +298,7 @@ export const DEFAULT_CONTENT = {
   'apropos.hero.title1': 'Le terrain comme métier. ',
   'apropos.hero.title2': 'La méthode comme signature.',
   'apropos.hero.subtitle':
-    "Power Terass met l'humain, la machine et la précision au service de votre projet. Basés à Témara, nous travaillons sur le Grand Casablanca et partout au Maroc.",
+    "Power Terass met l'humain, la machine et la précision au service de votre projet. Basés à Témara, nous travaillons sur tout le Maroc.",
   'apropos.hero.image': '/images/method.webp',
 
   'contact.hero.eyebrow': 'Contact',
@@ -389,7 +360,7 @@ export const DEFAULT_CONTENT = {
   'apropos.about.imageAlt':
     'Chantier de terrassement Power Terass avec pelle hydraulique et camion-benne',
   'apropos.about.locationTitle': 'Témara, Maroc',
-  'apropos.about.locationText': 'Grand Casablanca · Rabat · tout le Maroc',
+  'apropos.about.locationText': 'Tout le Maroc',
 
   'apropos.director.eyebrow': 'La direction',
   'apropos.director.title1': 'Une direction ',
@@ -425,8 +396,8 @@ export const DEFAULT_CONTENT = {
   'services.intro.lead':
     'Chaque prestation peut être réalisée seule ou intégrée à un lot plus large. Dans tous les cas, un interlocuteur unique suit le chantier, du premier relevé à la réception.',
   'services.intro.badges': [
-    'Grand Casablanca',
-    'Rabat · Témara',
+    'Tout le Maroc',
+    'Terrassement · VRD · Réseaux',
     'Chantiers privés & promoteurs',
   ],
 
@@ -1052,19 +1023,19 @@ export const DEFAULT_TABLES = {
     {
       question: 'Sur quelles zones intervenez-vous ?',
       answer:
-        'Nous sommes basés à Témara et intervenons sur Témara, Rabat, Casablanca, Zenata et Skhirat-Témara. Pour les grands marchés, nous allons partout au Maroc.',
+        'Nous sommes basés à Témara et intervenons sur tout le Maroc : Rabat, Casablanca, Kénitra, Tanger, Marrakech, Agadir, Fès, Meknès et les autres villes.',
       sort: 0,
     },
     {
       question: 'Que comprend une demande de devis ?',
       answer:
-        'La localisation du chantier, la surface ou le volume approximatif, la profondeur, la nature du sol, la largeur de l’accès et le délai souhaité. Un plan de masse ou quelques photos nous aident à répondre plus vite.',
+        'La localisation du chantier, la surface ou le volume approximatif, la profondeur, la nature du sol et le délai souhaité. Un plan de masse ou quelques photos nous aident à répondre plus vite.',
       sort: 1,
     },
     {
       question: 'Comment est calculé le prix ?',
       answer:
-        'Le prix dépend du volume, de la nature du sol (terrain meuble, grès, roche), de l’accès, de l’évacuation des déblais et du délai. Nous remettons une proposition détaillée, ligne par ligne.',
+        'Le prix dépend du volume, de la nature du sol (terrain meuble, grès, roche), de l’évacuation des déblais et du délai. Nous remettons une proposition détaillée, ligne par ligne.',
       sort: 2,
     },
     {

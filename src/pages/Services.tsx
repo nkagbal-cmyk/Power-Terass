@@ -15,8 +15,8 @@ export default function Services() {
   )
   const services = useServices()
   const badges = useArray('services.intro.badges', [
-    'Grand Casablanca',
-    'Rabat · Témara',
+    'Tout le Maroc',
+    'Terrassement · VRD · Réseaux',
     'Chantiers privés & promoteurs',
   ])
 

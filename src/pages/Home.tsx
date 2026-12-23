@@ -13,7 +13,6 @@ import { usePageMeta } from '../components/usePageMeta'
 import { Reveal } from '../components/Reveal'
 import { CTASection, ProjectCard } from '../components/Sections'
 import { Estimateur } from '../components/Estimateur'
-import { AccessCheck } from '../components/AccessCheck'
 import { Comparison } from '../components/Comparison'
 import { Faq } from '../components/Faq'
 import { FormSuivi } from '../components/FormSuivi'
@@ -119,7 +118,7 @@ export default function Home() {
     useText('seo.home.title', 'Power Terass — Terrassement, VRD & location d\'engins BTP au Maroc'),
     useText(
       'seo.home.description',
-      "Entreprise marocaine de terrassement, VRD, réseaux, fouilles profondes et location d'engins BTP avec chauffeur. Basée à Témara, nous intervenons sur le Grand Casablanca et tout le Maroc.",
+      "Entreprise marocaine de terrassement, VRD, réseaux, fouilles profondes et location d'engins BTP avec chauffeur. Basée à Témara, nous intervenons sur tout le Maroc.",
     ),
   )
 
@@ -360,8 +359,6 @@ export default function Home() {
       <Comparison />
 
       <Estimateur />
-
-      <AccessCheck />
 
       <section className="section method-section">
         <div className="container method-grid">

@@ -233,7 +233,7 @@ export default function Contact() {
                   <div className="form-file">
                     <input type="file" name="pieces" multiple />
                     <small>
-                      Plan de masse, CCTP, photos de l’accès : joignez-les directement à l’e-mail ou au message
+                      Plan de masse, CCTP, photos du chantier : joignez-les directement à l’e-mail ou au message
                       WhatsApp.
                     </small>
                   </div>

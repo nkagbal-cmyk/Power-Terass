@@ -7,17 +7,17 @@ const defaultFaq = [
   {
     question: 'Sur quelles zones intervenez-vous ?',
     answer:
-      'Nous sommes basés à Témara et intervenons sur Témara, Rabat, Casablanca, Zenata et Skhirat-Témara. Pour les grands marchés, nous allons partout au Maroc.',
+      'Nous sommes basés à Témara et intervenons sur tout le Maroc : Rabat, Casablanca, Kénitra, Tanger, Marrakech, Agadir, Fès, Meknès et les autres villes.',
   },
   {
     question: 'Que comprend une demande de devis ?',
     answer:
-      'La localisation du chantier, la surface ou le volume approximatif, la profondeur, la nature du sol, la largeur de l’accès et le délai souhaité. Un plan de masse ou quelques photos nous aident à répondre plus vite.',
+      'La localisation du chantier, la surface ou le volume approximatif, la profondeur, la nature du sol et le délai souhaité. Un plan de masse ou quelques photos nous aident à répondre plus vite.',
   },
   {
     question: 'Comment est calculé le prix ?',
     answer:
-      'Le prix dépend du volume, de la nature du sol (terrain meuble, grès, roche), de l’accès, de l’évacuation des déblais et du délai. Nous remettons une proposition détaillée, ligne par ligne.',
+      'Le prix dépend du volume, de la nature du sol (terrain meuble, grès, roche), de l’évacuation des déblais et du délai. Nous remettons une proposition détaillée, ligne par ligne.',
   },
   {
     question: 'Prenez-vous en charge l’évacuation des terres ?',

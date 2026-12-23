@@ -126,7 +126,7 @@ export default function APropos() {
                 </span>
                 <div>
                   <strong>{useText('apropos.about.locationTitle', 'Témara, Maroc')}</strong>
-                  <span>{useText('apropos.about.locationText', 'Grand Casablanca · Rabat · tout le Maroc')}</span>
+                  <span>{useText('apropos.about.locationText', 'Tout le Maroc')}</span>
                 </div>
               </div>
             </div>
