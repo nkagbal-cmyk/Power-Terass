@@ -165,7 +165,7 @@ export default function Home() {
               <span className="hero-kicker-dot" />
               <span>{useText('home.hero.kicker', 'Terrassement · VRD · Engins BTP')}</span>
               <span className="hero-kicker-sep" />
-              <span>{useText('home.hero.kickerPlace', 'Témara, Maroc')}</span>
+              <span>{useText('home.hero.kickerPlace2', 'Tout le Maroc')}</span>
             </p>
             <h1>
               {heroTitle1}

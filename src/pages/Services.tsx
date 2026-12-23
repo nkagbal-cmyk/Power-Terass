@@ -14,7 +14,7 @@ export default function Services() {
     ),
   )
   const services = useServices()
-  const badges = useArray('services.intro.badges', [
+  const badges = useArray('services.intro.badges2', [
     'Tout le Maroc',
     'Terrassement · VRD · Réseaux',
     'Chantiers privés & promoteurs',

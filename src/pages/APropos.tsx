@@ -125,8 +125,8 @@ export default function APropos() {
                   <MapPin size={20} />
                 </span>
                 <div>
-                  <strong>{useText('apropos.about.locationTitle', 'Témara, Maroc')}</strong>
-                  <span>{useText('apropos.about.locationText', 'Tout le Maroc')}</span>
+                  <strong>{useText('apropos.about.locationTitle2', 'Siège')}</strong>
+                  <span>{useText('apropos.about.locationText2', 'Tout le Maroc')}</span>
                 </div>
               </div>
             </div>

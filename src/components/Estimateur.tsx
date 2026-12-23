@@ -131,11 +131,11 @@ function readPresets(raw: unknown): Preset[] {
 }
 
 export function Estimateur() {
-  const presets = readPresets(useValue('estimate.presets', null))
-  const foisonnement = num(useValue('estimate.foisonnement', 1.25), 1.25)
-  const capaciteCamion = num(useValue('estimate.camion', 16), 16)
-  const rendement = num(useValue('estimate.rendement', 900), 900)
-  const rawHypotheses = useValue('estimate.hypotheses', null)
+  const presets = readPresets(useValue('estimate2.presets', null))
+  const foisonnement = num(useValue('estimate2.foisonnement', 1.25), 1.25)
+  const capaciteCamion = num(useValue('estimate2.camion', 16), 16)
+  const rendement = num(useValue('estimate2.rendement', 900), 900)
+  const rawHypotheses = useValue('estimate2.hypotheses', null)
   const hypotheses = Array.isArray(rawHypotheses) && rawHypotheses.length > 0
     ? (rawHypotheses as string[])
     : DEFAULT_HYPOTHESES
@@ -167,7 +167,7 @@ export function Estimateur() {
 
   const summary = `Estimation : ${preset.label.toLowerCase()}, ${result.value.toLowerCase()} (${result.sentence}).`
 
-  const [title1, title2] = useSectionTitle('estimate', 'Estimez votre chantier ', 'en quelques secondes.')
+  const [title1, title2] = useSectionTitle('estimate2', 'Estimez votre chantier ', 'en quelques secondes.')
 
   return (
     <section className="section estimate-section" id="estimation">
@@ -175,7 +175,7 @@ export function Estimateur() {
         <div className="section-head section-head--dark">
           <Reveal>
             <div>
-              <p className="eyebrow eyebrow--light">{useText('estimate.eyebrow', 'Estimation express')}</p>
+              <p className="eyebrow eyebrow--light">{useText('estimate2.eyebrow', 'Estimation express')}</p>
               <h2>
                 {title1}
                 <span className="accent">{title2}</span>
@@ -186,12 +186,12 @@ export function Estimateur() {
             <div className="section-head-side">
               <p>
                 {useText(
-                  'estimate.sideText',
+                  'estimate2.sideText',
                   'Choisissez le type de travaux et ajustez les dimensions. Vous obtenez le volume, le tonnage, la durée ou le béton nécessaire, pour préparer votre demande de devis.',
                 )}
               </p>
               <Link to="/contact" className="text-link text-link--light">
-                {useText('estimate.link', 'Demander un devis')}
+                {useText('estimate2.link', 'Demander un devis')}
                 <ArrowUpRight size={17} />
               </Link>
             </div>
@@ -261,7 +261,7 @@ export function Estimateur() {
               </div>
               <div className="estimate-result-actions">
                 <Link to={`/contact?estimation=${encodeURIComponent(summary)}`} className="btn btn--primary">
-                  {useText('estimate.cta', 'Envoyer cette estimation')}
+                  {useText('estimate2.cta', 'Envoyer cette estimation')}
                   <ArrowUpRight size={18} />
                 </Link>
               </div>

@@ -24,7 +24,7 @@ export const DEFAULT_CONTENT = {
   'company.cnss': '5249098',
   'company.patente': '27907066',
   'company.hours': 'Lun – Sam · 09h00 – 17h00',
-  'company.coverage': 'Tout le Maroc',
+  'company.coverage2': 'Tout le Maroc',
   'company.footerText':
     "Entreprise marocaine de terrassements généraux, VRD, réseaux et location d'engins BTP avec chauffeur. Basée à Témara, au service des promoteurs, entreprises et maîtres d'ouvrage.",
 
@@ -52,7 +52,7 @@ export const DEFAULT_CONTENT = {
   'home.hero.image': '/images/hero.webp',
   'home.hero.imageAlt': 'Pose d’une conduite en acier au coucher du soleil sur un chantier Power Terass',
   'home.hero.kicker': 'Terrassement · VRD · Engins BTP',
-  'home.hero.kickerPlace': 'Témara, Maroc',
+  'home.hero.kickerPlace2': 'Tout le Maroc',
   'home.hero.title1': 'On prépare le terrain.',
   'home.hero.title2': 'Vous bâtissez la suite.',
   'home.hero.lead':
@@ -177,19 +177,19 @@ export const DEFAULT_CONTENT = {
     { label: 'Réception', value: 'PV contradictoires par phase' },
   ],
 
-  'estimate.eyebrow': 'Estimation express',
-  'estimate.title1': 'Estimez le volume de terre ',
-  'estimate.title2': 'en quelques secondes.',
-  'estimate.sideText':
+  'estimate2.eyebrow': 'Estimation express',
+  'estimate2.title1': 'Estimez le volume de terre ',
+  'estimate2.title2': 'en quelques secondes.',
+  'estimate2.sideText':
     'Choisissez le type de travaux et ajustez les dimensions. Vous obtenez le volume, le tonnage, la durée ou le béton nécessaire, pour préparer votre demande de devis.',
-  'estimate.link': 'Demander un devis',
-  'estimate.foisonnement': 1.25,
-  'estimate.camion': 16,
-  'estimate.rendement': 900,
-  'estimate.cta': 'Envoyer cette estimation',
+  'estimate2.link': 'Demander un devis',
+  'estimate2.foisonnement': 1.25,
+  'estimate2.camion': 16,
+  'estimate2.rendement': 900,
+  'estimate2.cta': 'Envoyer cette estimation',
   // Ordre des champs : length (longueur), width (largeur), depth (profondeur), area (surface).
   // result : volume, remblai, tonnage, beton, deblais, duree.
-  'estimate.presets': [
+  'estimate2.presets': [
     {
       id: 'terrassement',
       label: 'Terrassement',
@@ -233,7 +233,7 @@ export const DEFAULT_CONTENT = {
       note: 'Pelle, chargeuse ou camion, avec chauffeur.',
     },
   ],
-  'estimate.hypotheses': [
+  'estimate2.hypotheses': [
     'Volume foisonné = volume en place × {foisonnement}',
     'Camion-benne 8x4 de {camion} m³',
     'Engin de terrassement : {rendement} m³ par jour',
@@ -272,7 +272,7 @@ export const DEFAULT_CONTENT = {
   'services.hero.image': '/images/about.webp',
   'services.hero.lead':
     'Chaque prestation peut être réalisée seule ou intégrée à un lot plus large. Dans tous les cas, un interlocuteur unique suit le chantier, du premier relevé à la réception.',
-  'services.hero.badges': [
+  'services.hero.badges2': [
     'Tout le Maroc',
     'Terrassement · VRD · Réseaux',
     'Chantiers privés & promoteurs',
@@ -359,8 +359,8 @@ export const DEFAULT_CONTENT = {
   'apropos.about.image': '/images/about.webp',
   'apropos.about.imageAlt':
     'Chantier de terrassement Power Terass avec pelle hydraulique et camion-benne',
-  'apropos.about.locationTitle': 'Témara, Maroc',
-  'apropos.about.locationText': 'Tout le Maroc',
+  'apropos.about.locationTitle2': 'Siège',
+  'apropos.about.locationText2': 'Tout le Maroc',
 
   'apropos.director.eyebrow': 'La direction',
   'apropos.director.title1': 'Une direction ',
@@ -385,6 +385,11 @@ export const DEFAULT_CONTENT = {
   'apropos.timeline.title2': 'cinq étapes.',
   'apropos.timeline.sideText':
     'Un processus éprouvé sur les terrassements généraux, transposable aux voiries, aux réseaux et aux ouvrages.',
+  'apropos.hero.badges2': [
+    'Tout le Maroc',
+    'Terrassement · VRD · Réseaux',
+    'Chantiers privés & promoteurs',
+  ],
 
   'apropos.identity.eyebrow': 'Informations légales',
   'apropos.identity.title1': 'Une entreprise ',
@@ -395,7 +400,7 @@ export const DEFAULT_CONTENT = {
 
   'services.intro.lead':
     'Chaque prestation peut être réalisée seule ou intégrée à un lot plus large. Dans tous les cas, un interlocuteur unique suit le chantier, du premier relevé à la réception.',
-  'services.intro.badges': [
+  'services.intro.badges2': [
     'Tout le Maroc',
     'Terrassement · VRD · Réseaux',
     'Chantiers privés & promoteurs',

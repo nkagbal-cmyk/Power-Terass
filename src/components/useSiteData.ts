@@ -155,7 +155,7 @@ export function useCompany() {
       ...(typeof c?.['company.cnss'] === 'string' ? { cnss: c['company.cnss'] } : {}),
       ...(typeof c?.['company.patente'] === 'string' ? { patente: c['company.patente'] } : {}),
       ...(typeof c?.['company.hours'] === 'string' ? { hours: c['company.hours'] } : {}),
-      ...(typeof c?.['company.coverage'] === 'string' ? { coverage: c['company.coverage'] } : {}),
+      ...(typeof c?.['company.coverage2'] === 'string' ? { coverage: c['company.coverage2'] } : {}),
       ...(typeof c?.['company.footerText'] === 'string' ? { footerText: c['company.footerText'] } : {}),
     }) as typeof defaultCompany & { footerText: string },
     [c],
